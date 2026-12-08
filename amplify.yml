@@ -1,4 +1,6 @@
 # AWS Amplify Hosting build spec for this frontend-only repository.
+# Single app at the repository root - NOT a monorepo (no appRoot, no AMPLIFY_MONOREPO_APP_ROOT).
+# Amplify reads this file from the repo; nothing needs to be pasted into the Amplify console.
 #
 # Required Amplify environment variable (App settings -> Environment variables):
 #   VITE_API_BASE_URL = <Lambda Function URL>api
