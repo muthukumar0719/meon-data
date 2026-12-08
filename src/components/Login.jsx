@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Database, Lock, Moon, Search, Sun, User, Download, Info } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { API_CONFIGURED, BACKEND_NOT_CONNECTED } from '../api/client';
 
 export default function Login() {
   const { login, notice } = useAuth();
@@ -47,6 +48,7 @@ export default function Login() {
         <h2>Sign in</h2>
         <p className="muted">Old Data Dashboard · KYC Archive</p>
 
+        {!API_CONFIGURED && <div className="notice notice--warn" role="status"><Info size={16} />Preview: {BACKEND_NOT_CONNECTED}</div>}
         {notice && <div className="notice"><Info size={16} />{notice}</div>}
 
         <label className="field__label" htmlFor="u">Username</label>

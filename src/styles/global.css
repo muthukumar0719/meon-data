@@ -308,6 +308,7 @@ code { font-family: 'JetBrains Mono', monospace; background: var(--surface-3); p
 .error-banner__text span { font-size: 13px; color: var(--text); }
 .notice { display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--info-bg); color: var(--info); font-size: 13px; margin-bottom: 4px; }
 .form-error { color: var(--danger); font-size: 13px; }
+.notice--warn { background: var(--warning-bg); color: var(--warning); }
 
 /* ---------- table card ---------- */
 .table-card { position: relative; overflow: hidden; }
