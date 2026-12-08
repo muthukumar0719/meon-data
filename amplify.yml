@@ -1,21 +1,23 @@
 # AWS Amplify Hosting build spec for this frontend-only repository.
-# Required Amplify environment variable (App settings → Environment variables):
-#   VITE_API_BASE_URL = <Lambda Function URL>api      e.g. https://abc123.lambda-url.ap-south-1.on.aws/api
+#
+# Required Amplify environment variable (App settings -> Environment variables):
+#   VITE_API_BASE_URL = <Lambda Function URL>api
+#   e.g. https://abc123.lambda-url.ap-south-1.on.aws/api
+#
+# Build logic lives in package.json / scripts/*.mjs so this file stays plain YAML
+# (no inline code, quotes or colons that YAML could misread).
 version: 1
 frontend:
   phases:
     preBuild:
       commands:
-        - nvm use 22 || true
+        - nvm install 22
+        - nvm use 22
         - node --version
         - npm ci --no-audit --no-fund
     build:
       commands:
-        # Refuse to build a production bundle that points at a local or plain-http API.
-        - node -e "const u=process.env.VITE_API_BASE_URL||'';if(!/^https:\/\/[^/]+\/api$/.test(u)){console.error('VITE_API_BASE_URL must be https://<function-url-host>/api, got: '+(u||'(unset)'));process.exit(1)}"
-        - npm run build
-        # Never ship credentials or secrets in the bundle.
-        - "! grep -rqE 'JWT_SECRET|PGPASSWORD|RDS_MASTER|BEGIN (RSA )?PRIVATE KEY' dist"
+        - npm run build:prod
   artifacts:
     baseDirectory: dist
     files:

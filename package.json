@@ -6,7 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:env": "node scripts/check-build-env.mjs",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "build:prod": "npm run check:env && vite build && npm run check:bundle"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",
